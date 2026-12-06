@@ -1,9 +1,19 @@
 {
-  "generated": "2026-12-06T20:18:41.624Z",
+  "generated": "2026-12-06T20:34:40.043Z",
   "total": 100,
   "found": 100,
   "missing": 0,
   "movies": [
+    {
+      "title": "The Man with the Bag",
+      "genres": "Action, Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+      "overview": "When Santa's iconic red bag is stolen by a rogue elf with a grudge, Christmas is suddenly at risk. With his biggest night of the year fast-approaching, Santa recruits a thief from his 'Naughty List' who quickly assembles a crew of criminally skilled misfits - with a little help from elves and reindeer - to pull off the most unexpected heist of their lives.",
+      "rating": 6.5,
+      "year": "2026",
+      "release_date": "2026-12-02",
+      "tmdb_id": 1137888
+    },
     {
       "title": "Clayface",
       "genres": "Horror, Thriller, Science Fiction",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-08-06",
       "tmdb_id": 1125257
-    },
-    {
-      "title": "Weapons",
-      "genres": "Horror, Mystery",
-      "poster": "https://image.tmdb.org/t/p/w500/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
-      "overview": "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance.",
-      "rating": 7.3,
-      "year": "2025",
-      "release_date": "2025-08-04",
-      "tmdb_id": 1078605
     }
   ]
 }
