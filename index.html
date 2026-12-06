@@ -767,17 +767,17 @@ header {
       <button class="btn btn-gold" id="addMovieBtn" style="width:100%" onclick="addMovie()">Add to List</button>
     </div>
 
-    <!-- YTS NEWLY ADDED SUGGESTIONS -->
+    <!-- YTS FEATURED SUGGESTIONS -->
     <div class="panel-section">
       <div class="yts-header">
-        <div class="panel-label">Newly Added (YTS)</div>
+        <div class="panel-label">Featured (YTS)</div>
         <div class="yts-actions">
-          <button class="yts-action-btn" id="ytsRefreshBtn" onclick="fetchYtsSuggestions({ append: false })" title="Refresh newly added movies from YTS">↻</button>
-          <button class="yts-action-btn" id="ytsMoreBtn" onclick="fetchYtsSuggestions({ append: true })" title="Load more newly added movies">More</button>
+          <button class="yts-action-btn" id="ytsRefreshBtn" onclick="fetchYtsSuggestions({ append: false })" title="Refresh featured movies from YTS">↻</button>
+          <button class="yts-action-btn" id="ytsMoreBtn" onclick="fetchYtsSuggestions({ append: true })" title="Load more featured movies">More</button>
         </div>
       </div>
       <div class="yts-chips" id="ytsChips">
-        <div class="yts-status">Loading latest movies...</div>
+        <div class="yts-status">Loading featured movies...</div>
       </div>
     </div>
 
@@ -1871,12 +1871,8 @@ let titleSearchSeq = 0;
 let titleIndex = -1;
 let titleItems = [];
 
-// ---- YTS NEWLY ADDED SUGGESTIONS ----
-const YTS_API_ENDPOINTS = [
-  'https://yts.pw/api/v2/list_movies.json',
-  'https://movies-api.accel.li/api/v2/list_movies.json',
-];
-const YTS_PAGE_LIMIT = 20;
+// ---- YTS FEATURED SUGGESTIONS ----
+const YTS_FEATURED_URL = 'https://yts.pw/browse-movies/0/all/all/0/featured/0/all';
 const YTS_GENRE_MAP = {
   'Sci-Fi': 'Science Fiction',
 };
@@ -2550,13 +2546,64 @@ document.getElementById('addGenres').addEventListener('keydown', e => {
   if (e.key === 'Enter') addMovie();
 });
 
-// ---- YTS NEWLY ADDED SUGGESTIONS ----
+// ---- YTS FEATURED SUGGESTIONS ----
 function normalizeYtsGenres(genres) {
   if (!Array.isArray(genres)) return '';
   return genres
     .map(g => YTS_GENRE_MAP[g] || g)
     .filter(Boolean)
     .join(', ');
+}
+
+function parseYtsFeaturedHtml(html) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  const cards = doc.querySelectorAll('.browse-movie-wrap');
+  const items = [];
+
+  cards.forEach(card => {
+    const titleEl = card.querySelector('.browse-movie-title');
+    if (!titleEl) return;
+    const titleClone = titleEl.cloneNode(true);
+    titleClone.querySelectorAll('span').forEach(s => s.remove());
+    const title = titleClone.textContent.trim();
+    if (!title) return;
+
+    const yearEl = card.querySelector('.browse-movie-year');
+    const year = yearEl ? yearEl.textContent.trim() : '';
+
+    const linkEl = card.querySelector('a.browse-movie-link');
+    const url = linkEl ? (linkEl.getAttribute('href') || '') : '';
+    const id = url || `${title.toLowerCase()}-${year}`;
+
+    const imgEl = card.querySelector('img');
+    const poster = imgEl ? (imgEl.getAttribute('src') || null) : null;
+
+    const ratingEl = card.querySelector('figcaption h4.rating');
+    let rating = null;
+    if (ratingEl) {
+      const m = ratingEl.textContent.match(/(\d+(?:\.\d+)?)/);
+      if (m) {
+        const parsed = parseFloat(m[1]);
+        if (!isNaN(parsed) && parsed > 0) rating = parsed;
+      }
+    }
+
+    const genreList = Array.from(card.querySelectorAll('figcaption h4:not(.rating)'))
+      .map(h => h.textContent.trim())
+      .filter(Boolean);
+
+    items.push({
+      id,
+      title,
+      year,
+      genres: normalizeYtsGenres(genreList),
+      rating,
+      poster,
+    });
+  });
+
+  return items;
 }
 
 function filterYtsSuggestions(suggestions, existingMovies) {
@@ -2573,22 +2620,13 @@ function filterYtsSuggestions(suggestions, existingMovies) {
 }
 
 async function fetchYtsPage(page) {
-  const params = `limit=${YTS_PAGE_LIMIT}&page=${page}&sort_by=date_added&order_by=desc`;
-  let lastErr = null;
-  for (const base of YTS_API_ENDPOINTS) {
-    try {
-      const res = await fetch(`${base}?${params}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = await res.json();
-      if (payload && payload.status === 'ok' && payload.data && Array.isArray(payload.data.movies)) {
-        return payload.data.movies;
-      }
-      throw new Error('Unexpected YTS response');
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr || new Error('Failed to reach YTS API');
+  const url = page > 1 ? `${YTS_FEATURED_URL}?page=${page}` : YTS_FEATURED_URL;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const html = await res.text();
+  const parsed = parseYtsFeaturedHtml(html);
+  if (!parsed.length) throw new Error('No featured movies found');
+  return parsed;
 }
 
 async function fetchYtsSuggestions({ append = false } = {}) {
@@ -2606,17 +2644,7 @@ async function fetchYtsSuggestions({ append = false } = {}) {
   }
 
   try {
-    const batch = await fetchYtsPage(targetPage);
-    const normalized = batch.map(m => ({
-      id: m.id,
-      title: String(m.title || '').trim(),
-      year: m.year ? String(m.year) : '',
-      genres: normalizeYtsGenres(m.genres),
-      imdb_code: m.imdb_code || '',
-      rating: typeof m.rating === 'number' && m.rating > 0 ? m.rating : null,
-      overview: m.summary || m.description_full || '',
-      poster: m.medium_cover_image || m.small_cover_image || null,
-    })).filter(m => m.title);
+    const normalized = await fetchYtsPage(targetPage);
 
     if (append) {
       const existingIds = new Set(ytsSuggestions.map(s => s.id));
@@ -2627,8 +2655,8 @@ async function fetchYtsSuggestions({ append = false } = {}) {
       ytsPage = 1;
     }
   } catch (err) {
-    console.error('Failed to fetch YTS suggestions:', err);
-    ytsError = err.message || 'Could not load YTS suggestions';
+    console.error('Failed to fetch YTS featured suggestions:', err);
+    ytsError = err.message || 'Could not load featured suggestions';
   } finally {
     ytsLoading = false;
     if (refreshBtn) refreshBtn.disabled = false;
@@ -2642,12 +2670,12 @@ function renderYtsSuggestions() {
   if (!container) return;
 
   if (ytsLoading && !ytsSuggestions.length) {
-    container.innerHTML = '<div class="yts-status">Loading latest movies...</div>';
+    container.innerHTML = '<div class="yts-status">Loading featured movies...</div>';
     return;
   }
 
   if (ytsError && !ytsSuggestions.length) {
-    container.innerHTML = `<div class="yts-status">Could not load YTS suggestions.<button type="button" onclick="fetchYtsSuggestions({ append: false })">Retry</button></div>`;
+    container.innerHTML = `<div class="yts-status">Could not load featured movies.<button type="button" onclick="fetchYtsSuggestions({ append: false })">Retry</button></div>`;
     return;
   }
 
@@ -2664,7 +2692,8 @@ function renderYtsSuggestions() {
       item.rating ? `★ ${item.rating}` : '',
       'Click to add',
     ].filter(Boolean).join(' · ');
-    return `<button type="button" class="yts-chip ${adding ? 'adding' : ''}" data-yts-id="${item.id}" ${adding ? 'disabled' : ''} title="${escapeHtml(meta)}" onclick="addFromYtsSuggestion(${item.id})">` +
+    const idx = ytsSuggestions.indexOf(item);
+    return `<button type="button" class="yts-chip ${adding ? 'adding' : ''}" data-yts-idx="${idx}" ${adding ? 'disabled' : ''} title="${escapeHtml(meta)}" onclick="addFromYtsSuggestion(${idx})">` +
       `<span class="yts-chip-plus">${adding ? '…' : '+'}</span>` +
       `<span class="yts-chip-title">${escapeHtml(item.title)}</span>` +
       (item.year ? `<span class="yts-chip-year">${escapeHtml(item.year)}</span>` : '') +
@@ -2672,25 +2701,25 @@ function renderYtsSuggestions() {
   }).join('');
 }
 
-async function lookupTmdbIdByImdb(imdbCode) {
-  if (!imdbCode) return null;
+async function lookupTmdbIdByTitleAndYear(title, year, genres) {
   try {
+    const yearParam = year ? `&year=${encodeURIComponent(year)}` : '';
     const res = await fetch(
-      `https://api.themoviedb.org/3/find/${encodeURIComponent(imdbCode)}?external_source=imdb_id&language=en-US`,
+      `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}${yearParam}&include_adult=false&language=en-US&page=1`,
       { headers: HEADERS }
     );
     if (!res.ok) return null;
     const data = await res.json();
-    const hit = data && Array.isArray(data.movie_results) ? data.movie_results[0] : null;
+    const hit = bestMatch(data.results, genres || '');
     return hit && hit.id ? hit.id : null;
   } catch {
     return null;
   }
 }
 
-async function addFromYtsSuggestion(ytsId) {
-  const item = ytsSuggestions.find(s => s.id === ytsId);
-  if (!item || ytsAddingIds.has(ytsId)) return;
+async function addFromYtsSuggestion(idx) {
+  const item = ytsSuggestions[idx];
+  if (!item || ytsAddingIds.has(item.id)) return;
 
   const exists = movies.some(m => m.title.toLowerCase() === item.title.toLowerCase());
   if (exists) {
@@ -2699,17 +2728,16 @@ async function addFromYtsSuggestion(ytsId) {
     return;
   }
 
-  ytsAddingIds.add(ytsId);
+  ytsAddingIds.add(item.id);
   renderYtsSuggestions();
   showToast(`Adding "${item.title}"...`, 'gold');
 
   try {
-    const tmdbId = await lookupTmdbIdByImdb(item.imdb_code);
+    const tmdbId = await lookupTmdbIdByTitleAndYear(item.title, item.year, item.genres);
     const fullMovie = await fetchMovieData({
       title: item.title,
       genres: item.genres || 'Drama',
       poster: item.poster,
-      overview: item.overview,
       rating: item.rating,
       year: item.year,
       tmdb_id: tmdbId,
@@ -2743,7 +2771,7 @@ async function addFromYtsSuggestion(ytsId) {
     console.error('Failed to add YTS suggestion:', err);
     showToast(`Could not add "${item.title}"`);
   } finally {
-    ytsAddingIds.delete(ytsId);
+    ytsAddingIds.delete(item.id);
     renderYtsSuggestions();
   }
 }
