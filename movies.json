@@ -1,9 +1,29 @@
 {
-  "generated": "2026-11-11T10:33:51.367Z",
+  "generated": "2026-12-06T20:08:05.524Z",
   "total": 100,
   "found": 100,
   "missing": 0,
   "movies": [
+    {
+      "title": "Clayface",
+      "genres": "Horror, Thriller, Science Fiction",
+      "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+      "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+      "rating": 7.6,
+      "year": "2026",
+      "release_date": "2026-10-19",
+      "tmdb_id": 1400940
+    },
+    {
+      "title": "Street Fighter",
+      "genres": "Action, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "overview": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
+      "rating": 6.4,
+      "year": "2026",
+      "release_date": "2026-10-13",
+      "tmdb_id": 1153576
+    },
     {
       "title": "Animals",
       "genres": "Thriller, Drama",
@@ -983,26 +1003,6 @@
       "year": "2025",
       "release_date": "2025-07-24",
       "tmdb_id": 1175942
-    },
-    {
-      "title": "The Home",
-      "genres": "Mystery, Horror, Thriller",
-      "poster": "https://image.tmdb.org/t/p/w500/qyGY1k5GqAORsVhfZA3gFKirZWD.jpg",
-      "overview": "A troubled man starts working at a retirement home and realizes its residents and caretakers harbor sinister secrets. As he investigates the building and its forbidden fourth floor, he starts to uncover connections to his own past and upbringing as a foster child.",
-      "rating": 6.8,
-      "year": "2025",
-      "release_date": "2025-07-24",
-      "tmdb_id": 926606
-    },
-    {
-      "title": "The Fantastic Four: First Steps",
-      "genres": "Science Fiction, Adventure, Action",
-      "poster": "https://image.tmdb.org/t/p/w500/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
-      "overview": "Against the vibrant backdrop of a 1960s-inspired, retro-futuristic world, Marvel's First Family is forced to balance their roles as heroes with the strength of their family bond, while defending Earth from a ravenous space god called Galactus and his enigmatic Herald, Silver Surfer.",
-      "rating": 6.9,
-      "year": "2025",
-      "release_date": "2025-07-23",
-      "tmdb_id": 617126
     }
   ]
 }
