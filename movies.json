@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:08:05.524Z",
+  "generated": "2026-12-06T20:18:05.272Z",
   "total": 100,
   "found": 100,
   "missing": 0,
@@ -13,6 +13,16 @@
       "year": "2026",
       "release_date": "2026-10-19",
       "tmdb_id": 1400940
+    },
+    {
+      "title": "Whalefall",
+      "genres": "Adventure, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+      "overview": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-10-14",
+      "tmdb_id": 1255833
     },
     {
       "title": "Street Fighter",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-08-04",
       "tmdb_id": 1078605
-    },
-    {
-      "title": "The Bad Guys 2",
-      "genres": "Family, Comedy, Crime, Adventure, Animation",
-      "poster": "https://image.tmdb.org/t/p/w500/26oSPnq0ct59l07QOXZKyzsiRtN.jpg",
-      "overview": "The now-reformed Bad Guys are trying (very, very hard) to be good, but instead find themselves hijacked into a high-stakes, globe-trotting heist, masterminded by a new team of criminals they never saw coming: The Bad Girls.",
-      "rating": 7.6,
-      "year": "2025",
-      "release_date": "2025-07-24",
-      "tmdb_id": 1175942
     }
   ]
 }
