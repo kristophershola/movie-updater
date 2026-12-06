@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T20:34:40.043Z",
+  "generated": "2026-12-06T20:45:04.213Z",
   "total": 100,
   "found": 100,
   "missing": 0,
@@ -113,6 +113,16 @@
       "year": "2026",
       "release_date": "2026-08-27",
       "tmdb_id": 1514026
+    },
+    {
+      "title": "Spa Weekend",
+      "genres": "Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/uhx4YjT9YbSxrKVE7GWJdjI412J.jpg",
+      "overview": "Four lifelong friends realize that somewhere between careers, relationships, families, and everyday responsibilities, they’ve forgotten how to take care of themselves and each other. Burned out and overdue for a break, the women escape to a luxury spa retreat for an unforgettable weekend dedicated to fun, laughter, and a lot of really bad decisions.",
+      "rating": 6.6,
+      "year": "2026",
+      "release_date": "2026-08-20",
+      "tmdb_id": 1341138
     },
     {
       "title": "Insidious: Out of the Further",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-08-07",
       "tmdb_id": 1280444
-    },
-    {
-      "title": "Freakier Friday",
-      "genres": "Comedy, Fantasy, Family",
-      "poster": "https://image.tmdb.org/t/p/w500/9wV65OmsjLAqBfDnYTkMPutXH8j.jpg",
-      "overview": "Years after Tess and Anna endured an identity crisis, Anna now has a daughter of her own and a soon-to-be stepdaughter. As they navigate the myriad challenges that come when two families merge, Tess and Anna discover lightning might indeed strike twice.",
-      "rating": 6.8,
-      "year": "2025",
-      "release_date": "2025-08-06",
-      "tmdb_id": 1125257
     }
   ]
 }
