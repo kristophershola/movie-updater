@@ -1,0 +1,8 @@
+{
+  "name": "Lavish Cinemas - Movie List Updater",
+  "short_name": "Movie Updater",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#0d0d0d"
+}

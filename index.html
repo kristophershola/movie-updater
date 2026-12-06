@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
 <title>Lavish Cinemas - Movie List Updater</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -277,6 +281,12 @@ header {
   background: var(--gold-dim);
 }
 
+.yts-action-btn.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
 .yts-action-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -320,6 +330,14 @@ header {
 }
 
 .yts-chip:hover:not(:disabled) .yts-chip-plus {
+  color: var(--gold);
+}
+
+.yts-chip.is-new {
+  border-color: rgba(201,168,76,0.55);
+}
+
+.yts-chip.is-new .yts-chip-plus {
   color: var(--gold);
 }
 
@@ -772,6 +790,7 @@ header {
       <div class="yts-header">
         <div class="panel-label">Featured (YTS)</div>
         <div class="yts-actions">
+          <button class="yts-action-btn" id="ytsNotifyBtn" onclick="toggleFeaturedNotifications()" title="Enable desktop &amp; mobile notifications for new featured films">Notify</button>
           <button class="yts-action-btn" id="ytsRefreshBtn" onclick="fetchYtsSuggestions({ append: false })" title="Refresh featured movies from YTS">↻</button>
           <button class="yts-action-btn" id="ytsMoreBtn" onclick="fetchYtsSuggestions({ append: true })" title="Load more featured movies">More</button>
         </div>
@@ -1876,12 +1895,19 @@ const YTS_FEATURED_URL = 'https://yts.pw/browse-movies/0/all/all/0/featured/0/al
 const YTS_GENRE_MAP = {
   'Sci-Fi': 'Science Fiction',
 };
+const YTS_SEEN_KEY = 'lavish_yts_seen_featured';
+const YTS_NOTIFY_KEY = 'lavish_yts_notify_enabled';
+const YTS_POLL_INTERVAL_MS = 15 * 60 * 1000;
+const YTS_VISIBILITY_COOLDOWN_MS = 5 * 60 * 1000;
 
 let ytsSuggestions = [];
 let ytsPage = 1;
 let ytsLoading = false;
 let ytsError = null;
+let ytsLastCheckedAt = 0;
+let swRegistration = null;
 const ytsAddingIds = new Set();
+const ytsNewIds = new Set();
 
 // ---- UTILITIES ----
 function escapeHtml(s) {
@@ -2619,6 +2645,171 @@ function filterYtsSuggestions(suggestions, existingMovies) {
   });
 }
 
+function findNewFeaturedMovies(fetched, seenIds, existingMovies) {
+  const seenSet = seenIds instanceof Set ? seenIds : new Set(seenIds || []);
+  const existingTitles = new Set(
+    (existingMovies || []).map(m => String(m.title || '').trim().toLowerCase())
+  );
+  return (fetched || []).filter(item => {
+    const key = String(item.title || '').trim().toLowerCase();
+    return Boolean(item.id && key && !seenSet.has(item.id) && !existingTitles.has(key));
+  });
+}
+
+// ---- DESKTOP & MOBILE NOTIFICATIONS ----
+function getSeenFeaturedIds() {
+  try {
+    const raw = localStorage.getItem(YTS_SEEN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSeenFeaturedIds(items) {
+  try {
+    const prev = getSeenFeaturedIds() || new Set();
+    (items || []).forEach(item => {
+      if (item && item.id) prev.add(item.id);
+    });
+    const trimmed = Array.from(prev).slice(-200);
+    localStorage.setItem(YTS_SEEN_KEY, JSON.stringify(trimmed));
+  } catch {
+    // Ignore storage errors (private mode / quota)
+  }
+}
+
+function isNotifyEnabled() {
+  try {
+    return localStorage.getItem(YTS_NOTIFY_KEY) === 'true'
+      && typeof Notification !== 'undefined'
+      && Notification.permission === 'granted';
+  } catch {
+    return false;
+  }
+}
+
+function updateNotifyButton() {
+  const btn = document.getElementById('ytsNotifyBtn');
+  if (!btn) return;
+  const active = isNotifyEnabled();
+  btn.classList.toggle('active', active);
+  btn.textContent = active ? 'Alerts On' : 'Notify';
+  btn.title = active
+    ? 'Notifications enabled for new featured films (click to disable)'
+    : 'Enable desktop & mobile notifications for new featured films';
+}
+
+async function registerNotificationSW() {
+  if (!('serviceWorker' in navigator)) return null;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    return null;
+  }
+  try {
+    swRegistration = await navigator.serviceWorker.register('./sw.js');
+    return swRegistration;
+  } catch (err) {
+    console.warn('Service worker registration failed:', err);
+    return null;
+  }
+}
+
+async function showFeaturedNotification(newMovies) {
+  if (!newMovies.length || !isNotifyEnabled()) return;
+
+  const first = newMovies[0];
+  const title = newMovies.length === 1
+    ? `New Featured Film: ${first.title}${first.year ? ` (${first.year})` : ''}`
+    : `${newMovies.length} New Featured Films on YTS`;
+  const body = newMovies.length === 1
+    ? [first.genres, first.rating ? `★ ${first.rating}` : '', 'Tap to open Movie Updater'].filter(Boolean).join(' · ')
+    : newMovies.slice(0, 4).map(m => m.year ? `${m.title} (${m.year})` : m.title).join(', ')
+      + (newMovies.length > 4 ? ` +${newMovies.length - 4} more` : '');
+
+  const options = {
+    body,
+    icon: first.poster || undefined,
+    tag: 'lavish-yts-featured',
+    renotify: true,
+    data: { url: location.href },
+  };
+
+  try {
+    const reg = swRegistration || (navigator.serviceWorker && await navigator.serviceWorker.ready.catch(() => null));
+    if (reg && typeof reg.showNotification === 'function') {
+      await reg.showNotification(title, options);
+      return;
+    }
+  } catch (err) {
+    console.warn('SW notification failed, falling back to Notification API:', err);
+  }
+
+  try {
+    const n = new Notification(title, options);
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+  } catch (err) {
+    console.warn('Notification API failed:', err);
+  }
+}
+
+async function toggleFeaturedNotifications() {
+  if (typeof Notification === 'undefined') {
+    showToast('Notifications require HTTPS (or Add to Home Screen on iOS).');
+    return;
+  }
+
+  if (isNotifyEnabled()) {
+    try { localStorage.setItem(YTS_NOTIFY_KEY, 'false'); } catch {}
+    updateNotifyButton();
+    showToast('Featured film alerts turned off.');
+    return;
+  }
+
+  if (Notification.permission === 'denied') {
+    showToast('Notifications are blocked in your browser settings.');
+    updateNotifyButton();
+    return;
+  }
+
+  const permission = Notification.permission === 'granted'
+    ? 'granted'
+    : await Notification.requestPermission();
+
+  if (permission !== 'granted') {
+    showToast('Notification permission was not granted.');
+    updateNotifyButton();
+    return;
+  }
+
+  await registerNotificationSW();
+  try { localStorage.setItem(YTS_NOTIFY_KEY, 'true'); } catch {}
+  if (ytsSuggestions.length && !getSeenFeaturedIds()) {
+    saveSeenFeaturedIds(ytsSuggestions);
+  }
+  updateNotifyButton();
+  showToast('Alerts enabled for new featured films!', 'green');
+
+  // Send a quick confirmation notification so the user knows desktop/mobile delivery works
+  try {
+    const reg = swRegistration || (navigator.serviceWorker && await navigator.serviceWorker.ready.catch(() => null));
+    const opts = {
+      body: 'You will be notified when new featured films appear on YTS.',
+      tag: 'lavish-yts-featured-enabled',
+      data: { url: location.href },
+    };
+    if (reg && typeof reg.showNotification === 'function') {
+      await reg.showNotification('Lavish Cinemas Alerts Active', opts);
+    } else {
+      new Notification('Lavish Cinemas Alerts Active', opts);
+    }
+  } catch {}
+}
+
 async function fetchYtsPage(page) {
   const url = page > 1 ? `${YTS_FEATURED_URL}?page=${page}` : YTS_FEATURED_URL;
   const res = await fetch(url);
@@ -2651,6 +2842,22 @@ async function fetchYtsSuggestions({ append = false } = {}) {
       ytsSuggestions = ytsSuggestions.concat(normalized.filter(s => !existingIds.has(s.id)));
       ytsPage = targetPage;
     } else {
+      ytsLastCheckedAt = Date.now();
+      const prevSeen = getSeenFeaturedIds();
+      if (prevSeen) {
+        const newlyFeatured = findNewFeaturedMovies(normalized, prevSeen, movies);
+        if (newlyFeatured.length) {
+          newlyFeatured.forEach(m => ytsNewIds.add(m.id));
+          showFeaturedNotification(newlyFeatured);
+          showToast(
+            newlyFeatured.length === 1
+              ? `New featured film: ${newlyFeatured[0].title}`
+              : `${newlyFeatured.length} new featured films on YTS`,
+            'gold'
+          );
+        }
+      }
+      saveSeenFeaturedIds(normalized);
       ytsSuggestions = normalized;
       ytsPage = 1;
     }
@@ -2693,7 +2900,8 @@ function renderYtsSuggestions() {
       'Click to add',
     ].filter(Boolean).join(' · ');
     const idx = ytsSuggestions.indexOf(item);
-    return `<button type="button" class="yts-chip ${adding ? 'adding' : ''}" data-yts-idx="${idx}" ${adding ? 'disabled' : ''} title="${escapeHtml(meta)}" onclick="addFromYtsSuggestion(${idx})">` +
+    const isNew = ytsNewIds.has(item.id);
+    return `<button type="button" class="yts-chip ${adding ? 'adding' : ''} ${isNew ? 'is-new' : ''}" data-yts-idx="${idx}" ${adding ? 'disabled' : ''} title="${escapeHtml(meta)}" onclick="addFromYtsSuggestion(${idx})">` +
       `<span class="yts-chip-plus">${adding ? '…' : '+'}</span>` +
       `<span class="yts-chip-title">${escapeHtml(item.title)}</span>` +
       (item.year ? `<span class="yts-chip-year">${escapeHtml(item.year)}</span>` : '') +
@@ -2808,7 +3016,21 @@ sortMovies();
 syncFetchedData();
 renderList();
 loadMoviesFromHost();
+registerNotificationSW();
+updateNotifyButton();
 fetchYtsSuggestions();
+
+setInterval(() => {
+  if (!document.hidden || isNotifyEnabled()) {
+    fetchYtsSuggestions({ append: false });
+  }
+}, YTS_POLL_INTERVAL_MS);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - ytsLastCheckedAt >= YTS_VISIBILITY_COOLDOWN_MS) {
+    fetchYtsSuggestions({ append: false });
+  }
+});
 </script>
 </body>
 </html>
