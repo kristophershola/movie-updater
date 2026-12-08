@@ -1,48 +1,380 @@
 {
-  "generated": "2026-12-08T16:14:42.907Z",
-  "total": 4,
-  "found": 3,
-  "missing": 1,
+  "generated": "2026-12-06T20:45:04.213Z",
+  "total": 100,
+  "found": 100,
+  "missing": 0,
   "movies": [
     {
-      "title": "Ghosts: The Possession of Button House",
-      "genres": "Comedy, Fantasy",
-      "poster": "https://image.tmdb.org/t/p/w500/2gpk2qdgMGCvju44Lp04rTBT86G.jpg",
-      "overview": "It's a matter of life and death for Alison, Mike, Mia and the Ghosts.",
-      "rating": 7.2,
+      "title": "The Man with the Bag",
+      "genres": "Action, Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+      "overview": "When Santa's iconic red bag is stolen by a rogue elf with a grudge, Christmas is suddenly at risk. With his biggest night of the year fast-approaching, Santa recruits a thief from his 'Naughty List' who quickly assembles a crew of criminally skilled misfits - with a little help from elves and reindeer - to pull off the most unexpected heist of their lives.",
+      "rating": 6.5,
       "year": "2026",
-      "release_date": "2026-10-23",
-      "tmdb_id": 1643567
+      "release_date": "2026-12-02",
+      "tmdb_id": 1137888
     },
     {
       "title": "Clayface",
-      "genres": "Action, Horror",
+      "genres": "Horror, Thriller, Science Fiction",
       "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
       "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
-      "rating": 7.7,
+      "rating": 7.6,
       "year": "2026",
       "release_date": "2026-10-19",
       "tmdb_id": 1400940
     },
     {
-      "title": "The Solid Gold Cadillac",
-      "genres": "Comedy, Romance",
-      "poster": "https://image.tmdb.org/t/p/w500/ennpt6fPoCQSzULMr6oK1CXtIx2.jpg",
-      "overview": "Laura Partridge is a very enthusiastic small stockholder of 10 shares in International Projects, a large corporation based in New York. She attends her first stockholder meeting ready to question the board of directors from their salaries to their operations.",
-      "rating": 6.3,
-      "year": "1956",
-      "release_date": "1956-08-22",
-      "tmdb_id": 78331
+      "title": "Whalefall",
+      "genres": "Adventure, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+      "overview": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-10-14",
+      "tmdb_id": 1255833
     },
     {
-      "title": "The Housemaid",
-      "genres": "Action, Drama",
-      "poster": "https://img.yts.pw/assets/images/movies/the_housemaid_2025/medium-cover.jpg",
-      "overview": "",
+      "title": "Street Fighter",
+      "genres": "Action, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "overview": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
+      "rating": 6.4,
+      "year": "2026",
+      "release_date": "2026-10-13",
+      "tmdb_id": 1153576
+    },
+    {
+      "title": "Animals",
+      "genres": "Thriller, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/iISM36voS1E8gX9BM0DVK0kgi3E.jpg",
+      "overview": "When the son of an L.A. mayoral candidate is kidnapped, he and his wife have a few hours to come up with the ransom payment. With most of their money spent on his political campaign, they have to get their hands dirty and expose a side of their lives they never intended to see the light of day.",
+      "rating": 7.4,
+      "year": "2026",
+      "release_date": "2026-10-09",
+      "tmdb_id": 1236045
+    },
+    {
+      "title": "Other Mommy",
+      "genres": "Horror",
+      "poster": "https://image.tmdb.org/t/p/w500/kNxRgcTeqeU5jauBackTERoO2De.jpg",
+      "overview": "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying and increasingly dark world.",
+      "rating": 5.8,
+      "year": "2026",
+      "release_date": "2026-10-07",
+      "tmdb_id": 1400837
+    },
+    {
+      "title": "Matchbox the Movie",
+      "genres": "Action, Comedy, Adventure",
+      "poster": "https://image.tmdb.org/t/p/w500/lFKA4GMz36dImEy3DQPdPF7G4V9.jpg",
+      "overview": "When a group of former childhood friends reconnect, their reunion takes a wild turn as they stumble upon a dangerous international plot—and must save the world.",
+      "rating": 8,
+      "year": "2026",
+      "release_date": "2026-10-05",
+      "tmdb_id": 1148365
+    },
+    {
+      "title": "Primetime",
+      "genres": "Thriller, Drama, Crime",
+      "poster": "https://image.tmdb.org/t/p/w500/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+      "overview": "In 2006, To Catch a Predator host Chris Hansen sets out to make television history. When a high stakes operation goes fatally wrong, his veneered dream of fame curdles into a nightmare of performative justice.",
+      "rating": 6.8,
+      "year": "2026",
+      "release_date": "2026-09-23",
+      "tmdb_id": 1375441
+    },
+    {
+      "title": "Practical Magic 2",
+      "genres": "Romance, Fantasy, Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
+      "overview": "The Owens sisters must confront the dark curse that threatens to unravel their family once and for all.",
+      "rating": 6.3,
+      "year": "2026",
+      "release_date": "2026-09-09",
+      "tmdb_id": 1302904
+    },
+    {
+      "title": "Fall 2: Deadpoint",
+      "genres": "Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/fgSm5ylwiXbIHn8UbUXDjk9RRu4.jpg",
+      "overview": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-09-01",
+      "tmdb_id": 1101412
+    },
+    {
+      "title": "Buddy",
+      "genres": "Horror, Comedy, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
+      "overview": "A magical, singing orange unicorn holds his cast hostage in a surreal TV-show dimension, as he becomes more and more demented.",
+      "rating": 7.8,
+      "year": "2026",
+      "release_date": "2026-08-27",
+      "tmdb_id": 1514026
+    },
+    {
+      "title": "Spa Weekend",
+      "genres": "Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/uhx4YjT9YbSxrKVE7GWJdjI412J.jpg",
+      "overview": "Four lifelong friends realize that somewhere between careers, relationships, families, and everyday responsibilities, they’ve forgotten how to take care of themselves and each other. Burned out and overdue for a break, the women escape to a luxury spa retreat for an unforgettable weekend dedicated to fun, laughter, and a lot of really bad decisions.",
+      "rating": 6.6,
+      "year": "2026",
+      "release_date": "2026-08-20",
+      "tmdb_id": 1341138
+    },
+    {
+      "title": "Insidious: Out of the Further",
+      "genres": "Horror, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/4tTrW9dXCByS5wt2pXVWb58zNjz.jpg",
+      "overview": "Gemma, a young mother raising her daughter in the house she grew up in, discovers she can travel into The Further, the purgatorial realm of lost souls at the heart of the Insidious universe. When something evil comes after her, Gemma discovers an ability that changes everything: she doesn't just enter The Further, she can bring what lives there back to the real world. Once the demons realize her power, our world becomes their playground.",
+      "rating": 7.5,
+      "year": "2026",
+      "release_date": "2026-08-19",
+      "tmdb_id": 1291595
+    },
+    {
+      "title": "Spider-Man: Brand New Day",
+      "genres": "Science Fiction, Action, Adventure",
+      "poster": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+      "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+      "rating": 8.3,
+      "year": "2026",
+      "release_date": "2026-07-29",
+      "tmdb_id": 969681
+    },
+    {
+      "title": "The Devil's Mouth",
+      "genres": "Horror, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/lH8k9uCWYn2b2gsYleqYBDPbWa8.jpg",
+      "overview": "A group of college friends' Thailand adventure turns deadly when they become trapped in submerged caves with a dangerous predator. As oxygen runs low, past conflicts emerge in their desperate fight for survival.",
+      "rating": 6.5,
+      "year": "2026",
+      "release_date": "2026-07-29",
+      "tmdb_id": 1481343
+    },
+    {
+      "title": "Avatar Aang: The Last Airbender",
+      "genres": "Action, Adventure, Animation, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+      "overview": "Avatar Aang, the world's last Airbender, learns of an ancient power that could save his culture from extinction. With the help of his friends, he embarks on a global quest to find it before it falls into the wrong hands and threatens to upend the peace they sacrificed everything to achieve.",
+      "rating": 9.1,
+      "year": "2026",
+      "release_date": "2026-07-24",
+      "tmdb_id": 980431
+    },
+    {
+      "title": "PAW Patrol: The Dino Movie",
+      "genres": "Animation, Adventure, Family, Fantasy, Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/qnin56Syy5rbG7KCaxWY7SPuy6p.jpg",
+      "overview": "The Paw Patrol lands on a mysterious dinosaur island after a storm, where they meet Rex, a stranded pup. When Humdinger's reckless mining triggers a volcano, the team faces their biggest rescue mission yet to save the island.",
+      "rating": 8.2,
+      "year": "2026",
+      "release_date": "2026-07-23",
+      "tmdb_id": 1185806
+    },
+    {
+      "title": "The Dink",
+      "genres": "Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/8dq7vaUkXPqwqKxBFW4qJNBWeop.jpg",
+      "overview": "Desperate to save a struggling country club and earn his father's respect, a washed-up tennis pro is compelled to break a sacred vow and do the unthinkable: play pickleball.",
+      "rating": 6.4,
+      "year": "2026",
+      "release_date": "2026-07-23",
+      "tmdb_id": 1361774
+    },
+    {
+      "title": "The Odyssey",
+      "genres": "Adventure, Action, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/krVa7rKCQb4OBfsr2LTJv4rTz5q.jpg",
+      "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+      "rating": 8,
+      "year": "2026",
+      "release_date": "2026-07-15",
+      "tmdb_id": 1368337
+    },
+    {
+      "title": "Ikka",
+      "genres": "Drama, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/fp5EAKE8nTx402n1fWz55QsuYY9.jpg",
+      "overview": "With a loved one's life at stake, a celebrated lawyer must defend a man he suspects is guilty — battling his conscience every step of the way.",
+      "rating": 5.7,
+      "year": "2026",
+      "release_date": "2026-07-10",
+      "tmdb_id": 1484913
+    },
+    {
+      "title": "Night Nurse",
+      "genres": "Drama, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/cvj1d5avMYRxK8FVpq07UqLrcbZ.jpg",
+      "overview": "As a series of perverse scam calls unsettles an idyllic retirement community, a starry-eyed nurse becomes entangled with her mysterious patient.",
+      "rating": 4.9,
+      "year": "2026",
+      "release_date": "2026-07-10",
+      "tmdb_id": 1596260
+    },
+    {
+      "title": "Gail Daughtry and the Celebrity Sex Pass",
+      "genres": "Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/98T4bnMjJs71WOVZoeY8edZhfgZ.jpg",
+      "overview": "Small-town Kansas hairdresser Gail Daughtry's fiancé uses his 'celebrity sex pass' on Jennifer Aniston, prompting Gail to travel to LA with her friend Otto to find her own pass, Jon Hamm, to even the score.",
+      "rating": 6.3,
+      "year": "2026",
+      "release_date": "2026-07-09",
+      "tmdb_id": 1476682
+    },
+    {
+      "title": "Evil Dead Burn",
+      "genres": "Horror, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg",
+      "overview": "After her husband's abrupt death, Alice seeks solace with his remaining family — descendants of a leading researcher on demonic possession. As her in-laws transform one by one into creatures that feed on fear, she comes to discover that the vows she took in life survive even in death.",
+      "rating": 7.7,
+      "year": "2026",
+      "release_date": "2026-07-07",
+      "tmdb_id": 1212763
+    },
+    {
+      "title": "Young Washington",
+      "genres": "History, War, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/6CdoTKnRQHJkjRGxTefFGkPQplB.jpg",
+      "overview": "Before he led a nation, George Washington was a young soldier thrown into a global conflict. With alliances crumbling and war closing in, he must choose who to trust and confront the leader he's becoming.",
+      "rating": 7.8,
+      "year": "2026",
+      "release_date": "2026-07-02",
+      "tmdb_id": 1308767
+    },
+    {
+      "title": "Enola Holmes 3",
+      "genres": "Adventure, Crime, Mystery",
+      "poster": "https://image.tmdb.org/t/p/w500/7kRYHH9H9PjBFwz1FprbHB2AAjI.jpg",
+      "overview": "Adventure follows detective Enola Holmes to Malta, where her plans to tie the knot unravel when Sherlock's disappearance plunges her into a perilous case.",
       "rating": 6.7,
-      "year": "2025",
-      "release_date": "",
-      "tmdb_id": null
-    }
-  ]
-}
+      "year": "2026",
+      "release_date": "2026-06-30",
+      "tmdb_id": 1202033
+    },
+    {
+      "title": "Lucky Strike",
+      "genres": "Action, War",
+      "poster": "https://image.tmdb.org/t/p/w500/kzRAd7mj39ZY3FGNrDdZjqx56tn.jpg",
+      "overview": "A wounded American soldier fights to survive behind enemy lines during WWII's Battle of the Bulge against the Germans, relying on his instinct, spy craft and a hand-radio to evade capture and find his way back to his unit.",
+      "rating": 6.6,
+      "year": "2026",
+      "release_date": "2026-06-26",
+      "tmdb_id": 1594914
+    },
+    {
+      "title": "Jackass: Best and Last",
+      "genres": "Action, Comedy, Documentary",
+      "poster": "https://image.tmdb.org/t/p/w500/tfgccePxnswMqhmtxafliLlcCVR.jpg",
+      "overview": "The fifth and final installment to Jackass franchise where the crew go on one last insane crusade.",
+      "rating": 7.4,
+      "year": "2026",
+      "release_date": "2026-06-25",
+      "tmdb_id": 1612018
+    },
+    {
+      "title": "The Invite",
+      "genres": "Comedy, Drama, Romance",
+      "poster": "https://image.tmdb.org/t/p/w500/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
+      "overview": "Joe and Angela's marriage is on thin ice. When they invite their enigmatic upstairs neighbors for a dinner party, the night spirals into unexpected places. Have they reignited the spark or lit the match that burns it all down?",
+      "rating": 7.2,
+      "year": "2026",
+      "release_date": "2026-06-25",
+      "tmdb_id": 950028
+    },
+    {
+      "title": "Minions & Monsters",
+      "genres": "Adventure, Animation, Comedy, Family, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/4LwvU9SZc8QQzW1X1FAPhNbXnEU.jpg",
+      "overview": "This is the rambunctious, ridiculous and totally true story of how the Minions conquered Hollywood, became movie stars, lost everything, unleashed monsters onto the world and then banded together to try and save the planet from the mayhem they had just created.",
+      "rating": 7.6,
+      "year": "2026",
+      "release_date": "2026-06-24",
+      "tmdb_id": 1315772
+    },
+    {
+      "title": "Supergirl",
+      "genres": "Action, Adventure, Science Fiction",
+      "poster": "https://image.tmdb.org/t/p/w500/uhzRnTW4DM13UQBvZP3eVNzQTuz.jpg",
+      "overview": "When an unexpected and ruthless adversary strikes too close to home, Kara Zor-El, aka Supergirl, reluctantly joins forces with an unlikely companion on an epic, interstellar journey of vengeance and justice.",
+      "rating": 6.7,
+      "year": "2026",
+      "release_date": "2026-06-24",
+      "tmdb_id": 1081003
+    },
+    {
+      "title": "Little Brother",
+      "genres": "Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/hIJpXb7Xaje2mebN9ylsS7blQzP.jpg",
+      "overview": "A tightly wound realtor's picture-perfect life gets an extreme makeover when his lovably chaotic \"little brother\" suddenly reappears.",
+      "rating": 6.4,
+      "year": "2026",
+      "release_date": "2026-06-18",
+      "tmdb_id": 1397385
+    },
+    {
+      "title": "Leviticus",
+      "genres": "Romance, Horror",
+      "poster": "https://image.tmdb.org/t/p/w500/gnAsZvBygplNpp8PtjoTEYv3VPB.jpg",
+      "overview": "Two teenage boys must escape a violent entity that takes the form of the person they desire most:  each other.",
+      "rating": 6.8,
+      "year": "2026",
+      "release_date": "2026-06-17",
+      "tmdb_id": 1564614
+    },
+    {
+      "title": "Toy Story 5",
+      "genres": "Animation, Family, Comedy, Adventure",
+      "poster": "https://image.tmdb.org/t/p/w500/sfQtVlIHljToOwYjhe21KPGzZWK.jpg",
+      "overview": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs become exponentially harder when they have to go head to head with the all-new threat to playtime.",
+      "rating": 8.3,
+      "year": "2026",
+      "release_date": "2026-06-17",
+      "tmdb_id": 1084244
+    },
+    {
+      "title": "Disclosure Day",
+      "genres": "Science Fiction, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+      "overview": "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation. Meanwhile, a meteorologist experiencing strange phenomena joins forces with him to prove there's life beyond our understanding.",
+      "rating": 7.5,
+      "year": "2026",
+      "release_date": "2026-06-10",
+      "tmdb_id": 1275779
+    },
+    {
+      "title": "Signal One",
+      "genres": "Mystery, Science Fiction",
+      "poster": "https://image.tmdb.org/t/p/w500/bi7Aeaozl51cd5K6vAn8tI1lOW0.jpg",
+      "overview": "A computer scientist is invited by a tech billionaire to join his private facility on a Caribbean island to investigate extraterrestrial matter on Earth. When they make contact beyond our world, chaos erupts as we’re left to wonder: do they come in peace?",
+      "rating": 6,
+      "year": "2026",
+      "release_date": "2026-06-05",
+      "tmdb_id": 1083884
+    },
+    {
+      "title": "Masters of the Universe",
+      "genres": "Action, Fantasy, Science Fiction",
+      "poster": "https://image.tmdb.org/t/p/w500/oRuyGUHdoaQxWP3SDfafGkStxTC.jpg",
+      "overview": "After being separated for 15 years, the Sword of Power leads Prince Adam back to Eternia, where he discovers his home shattered under the fiendish rule of Skeletor. To save his family and his world, Adam must join forces with his closest allies, Teela and Duncan/Man-At-Arms, and embrace his true destiny as He-Man — the most powerful man in the universe.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-06-03",
+      "tmdb_id": 454639
+    },
+    {
+      "title": "The Breadwinner",
+      "genres": "Comedy, Family",
+      "poster": "https://image.tmdb.org/t/p/w500/4apG9Xk6HQvV48JKEjSUeiebju7.jpg",
+      "overview": "After his wife Katie lands a once-in-a-lifetime deal on Shark Tank that takes her on a prolonged business trip - lifelong breadwinner Nate Wilcox now has to fend for his family as a first-time stay-at-home dad.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-05-29",
+      "tmdb_id": 1440050
+    },
+    {
+      "title": "Backrooms",
+      "genres": "Horror, Mystery, Science Fiction",
+      "poster": "https://image.tmdb.
