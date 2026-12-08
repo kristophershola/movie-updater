@@ -1,9 +1,29 @@
 {
-  "generated": "2026-12-08T16:12:10.911Z",
-  "total": 1,
-  "found": 1,
-  "missing": 0,
+  "generated": "2026-12-08T16:14:42.907Z",
+  "total": 4,
+  "found": 3,
+  "missing": 1,
   "movies": [
+    {
+      "title": "Ghosts: The Possession of Button House",
+      "genres": "Comedy, Fantasy",
+      "poster": "https://image.tmdb.org/t/p/w500/2gpk2qdgMGCvju44Lp04rTBT86G.jpg",
+      "overview": "It's a matter of life and death for Alison, Mike, Mia and the Ghosts.",
+      "rating": 7.2,
+      "year": "2026",
+      "release_date": "2026-10-23",
+      "tmdb_id": 1643567
+    },
+    {
+      "title": "Clayface",
+      "genres": "Action, Horror",
+      "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+      "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
+      "rating": 7.7,
+      "year": "2026",
+      "release_date": "2026-10-19",
+      "tmdb_id": 1400940
+    },
     {
       "title": "The Solid Gold Cadillac",
       "genres": "Comedy, Romance",
@@ -13,6 +33,16 @@
       "year": "1956",
       "release_date": "1956-08-22",
       "tmdb_id": 78331
+    },
+    {
+      "title": "The Housemaid",
+      "genres": "Action, Drama",
+      "poster": "https://img.yts.pw/assets/images/movies/the_housemaid_2025/medium-cover.jpg",
+      "overview": "",
+      "rating": 6.7,
+      "year": "2025",
+      "release_date": "",
+      "tmdb_id": null
     }
   ]
 }
