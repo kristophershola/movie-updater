@@ -1,9 +1,19 @@
 {
-  "generated": "2026-12-06T20:45:04.213Z",
+  "generated": "2026-12-27T13:10:22.672Z",
   "total": 100,
   "found": 100,
   "missing": 0,
   "movies": [
+    {
+      "title": "Ray Gunn",
+      "genres": "Action, Adventure",
+      "poster": "https://image.tmdb.org/t/p/w500/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+      "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+      "rating": 7.9,
+      "year": "2026",
+      "release_date": "2026-12-02",
+      "tmdb_id": 940009
+    },
     {
       "title": "The Man with the Bag",
       "genres": "Action, Comedy",
@@ -15,6 +25,66 @@
       "tmdb_id": 1137888
     },
     {
+      "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+      "genres": "Comedy, Crime",
+      "poster": "https://image.tmdb.org/t/p/w500/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+      "overview": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+      "rating": 7.3,
+      "year": "2026",
+      "release_date": "2026-11-24",
+      "tmdb_id": 1457866
+    },
+    {
+      "title": "I Play Rocky",
+      "genres": "Biography, Comedy",
+      "poster": "https://image.tmdb.org/t/p/w500/dvIH9e3WyiyRwFaZF6D8k3FBJgp.jpg",
+      "overview": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
+      "rating": 8.1,
+      "year": "2026",
+      "release_date": "2026-11-06",
+      "tmdb_id": 1286656
+    },
+    {
+      "title": "Club Kid",
+      "genres": "Comedy, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "overview": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+      "rating": 7.8,
+      "year": "2026",
+      "release_date": "2026-11-04",
+      "tmdb_id": 1585239
+    },
+    {
+      "title": "Ghost Soldier",
+      "genres": "Action, Thriller",
+      "poster": "https://image.tmdb.org/t/p/w500/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "overview": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "rating": 7.8,
+      "year": "2026",
+      "release_date": "2026-11-04",
+      "tmdb_id": 1562642
+    },
+    {
+      "title": "The Cat in the Hat",
+      "genres": "Adventure, Animation",
+      "poster": "https://image.tmdb.org/t/p/w500/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+      "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+      "rating": 7,
+      "year": "2026",
+      "release_date": "2026-10-31",
+      "tmdb_id": 1117898
+    },
+    {
+      "title": "Wildwood",
+      "genres": "Adventure, Animation",
+      "poster": "https://image.tmdb.org/t/p/w500/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+      "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+      "rating": 8.2,
+      "year": "2026",
+      "release_date": "2026-10-22",
+      "tmdb_id": 791523
+    },
+    {
       "title": "Clayface",
       "genres": "Horror, Thriller, Science Fiction",
       "poster": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
@@ -23,6 +93,16 @@
       "year": "2026",
       "release_date": "2026-10-19",
       "tmdb_id": 1400940
+    },
+    {
+      "title": "The Only Living Pickpocket in New York",
+      "genres": "Crime, Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/zNh3rksFBTAGC426LBTwQlhehdB.jpg",
+      "overview": "Harry Lehman is an aging pickpocket who plies his trade with ever-diminishing returns in a drastically changed New York. Wallets stuffed with cash have been replaced by easily cancelled credit cards, and Harry struggles to make ends meet as he cares for his disabled wife, Rosie. When he unwittingly purloins and fences a valuable USB stick, Harry finds himself in a race against time to return the loot or face the rage of a vengeful crime family.",
+      "rating": 7.1,
+      "year": "2026",
+      "release_date": "2026-10-16",
+      "tmdb_id": 1458099
     },
     {
       "title": "Whalefall",
@@ -923,86 +1003,6 @@
       "year": "2025",
       "release_date": "2025-10-02",
       "tmdb_id": 1330421
-    },
-    {
-      "title": "The Smashing Machine",
-      "genres": "Drama, History",
-      "poster": "https://image.tmdb.org/t/p/w500/cwwvrdYeIrARXdiv09GIO6XWK5l.jpg",
-      "overview": "In the late 1990s, up-and-coming mixed martial artist Mark Kerr aspires to become the greatest fighter in the world. However, he must also battle his opioid dependence and a volatile relationship with his girlfriend Dawn.",
-      "rating": 6.4,
-      "year": "2025",
-      "release_date": "2025-10-01",
-      "tmdb_id": 760329
-    },
-    {
-      "title": "One Battle After Another",
-      "genres": "Thriller, Crime, Comedy",
-      "poster": "https://image.tmdb.org/t/p/w500/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
-      "overview": "Washed-up revolutionary Bob exists in a state of stoned paranoia, surviving off-grid with his spirited, self-reliant daughter, Willa. When his evil nemesis resurfaces after 16 years and she goes missing, the former radical scrambles to find her, father and daughter both battling the consequences of his past.",
-      "rating": 7.3,
-      "year": "2025",
-      "release_date": "2025-09-23",
-      "tmdb_id": 1054867
-    },
-    {
-      "title": "Chainsaw Man: The Movie - Reze Arc",
-      "genres": "Animation, Action, Romance, Fantasy",
-      "poster": "https://image.tmdb.org/t/p/w500/pHyxb2RV5wLlboAwm9ZJ9qTVEDw.jpg",
-      "overview": "In a brutal war between devils, hunters, and secret enemies, a mysterious girl named Reze has stepped into Denji's world, and he faces his deadliest battle yet, fueled by love in a world where survival knows no rules.",
-      "rating": 8.5,
-      "year": "2025",
-      "release_date": "2025-09-19",
-      "tmdb_id": 1218925
-    },
-    {
-      "title": "The Long Walk",
-      "genres": "Science Fiction, Thriller, Horror",
-      "poster": "https://image.tmdb.org/t/p/w500/wobVTa99eW0ht6c1rNNzLkazPtR.jpg",
-      "overview": "In a dystopian 1970s America, fifty teenage boys take part in a deadly annual walking contest, forced to maintain a minimum pace or be executed, until only one survivor remains.",
-      "rating": 6.9,
-      "year": "2025",
-      "release_date": "2025-09-10",
-      "tmdb_id": 604079
-    },
-    {
-      "title": "The Conjuring: Last Rites",
-      "genres": "Horror",
-      "poster": "https://image.tmdb.org/t/p/w500/byWgphT74ClOVa8EOGzYDkl8DVL.jpg",
-      "overview": "Paranormal investigators Ed and Lorraine Warren take on one last terrifying case involving mysterious entities they must confront.",
-      "rating": 6.9,
-      "year": "2025",
-      "release_date": "2025-09-03",
-      "tmdb_id": 1038392
-    },
-    {
-      "title": "Caught Stealing",
-      "genres": "Crime, Thriller, Comedy",
-      "poster": "https://image.tmdb.org/t/p/w500/cvda8s5J8YaHjTyEyXQpvD6f3iV.jpg",
-      "overview": "Burned-out ex-baseball player Hank Thompson unexpectedly finds himself embroiled in a dangerous struggle for survival amidst the criminal underbelly of late 1990s New York City, forced to navigate a treacherous underworld he never imagined.",
-      "rating": 6.8,
-      "year": "2025",
-      "release_date": "2025-08-26",
-      "tmdb_id": 1245993
-    },
-    {
-      "title": "Lurker",
-      "genres": "Drama, Thriller",
-      "poster": "https://image.tmdb.org/t/p/w500/3rbY3fjXQpt4sQLQvKD7CT6oJsS.jpg",
-      "overview": "When a twenty-something retail clerk encounters a rising pop star, he takes the opportunity to edge his way into the in-crowd. But as the line between friend and fan blurs beyond recognition, access and proximity become a matter of life and death.",
-      "rating": 6.4,
-      "year": "2025",
-      "release_date": "2025-08-22",
-      "tmdb_id": 1264573
-    },
-    {
-      "title": "The Occupant",
-      "genres": "Science Fiction, Drama, Thriller",
-      "poster": "https://image.tmdb.org/t/p/w500/hIhJcFP7QhL85ag401W2eJw9ukL.jpg",
-      "overview": "Desperate to save her sister, Abby takes a dangerous job in the remote Georgian wilderness. Stranded in the mountains after her helicopter crashes, she finds hope through John, a mysterious helper radioing from nearby. As he guides her through the harsh conditions, Abby struggles to survive, and her grip on reality falters until she is faced with an impossible choice.",
-      "rating": 5.5,
-      "year": "2025",
-      "release_date": "2025-08-07",
-      "tmdb_id": 1280444
     }
   ]
 }
