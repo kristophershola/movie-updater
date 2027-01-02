@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-02T07:25:58.237Z",
+  "generated": "2027-01-02T08:32:26.322Z",
   "total": 100,
   "found": 100,
   "missing": 0,
@@ -43,6 +43,16 @@
       "year": "2026",
       "release_date": "2026-11-24",
       "tmdb_id": 1457866
+    },
+    {
+      "title": "Focker In-Law",
+      "genres": "Comedy, Romance",
+      "poster": "https://image.tmdb.org/t/p/w500/3WtMvpa21veH78hTvXATpuyA2N.jpg",
+      "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+      "rating": 6.7,
+      "year": "2026",
+      "release_date": "2026-11-21",
+      "tmdb_id": 1400336
     },
     {
       "title": "I Play Rocky",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-10-15",
       "tmdb_id": 1197137
-    },
-    {
-      "title": "Tron: Ares",
-      "genres": "Science Fiction, Adventure, Action",
-      "poster": "https://image.tmdb.org/t/p/w500/chpWmskl3aKm1aTZqUHRCtviwPy.jpg",
-      "overview": "A highly sophisticated Program called Ares is sent from the digital world into the real world on a dangerous mission, marking humankind's first encounter with A.I. beings.",
-      "rating": 6.5,
-      "year": "2025",
-      "release_date": "2025-10-08",
-      "tmdb_id": 533533
     }
   ]
 }
