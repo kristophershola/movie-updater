@@ -1,9 +1,19 @@
 {
-  "generated": "2026-12-27T13:10:22.672Z",
+  "generated": "2027-01-02T07:25:58.237Z",
   "total": 100,
   "found": 100,
   "missing": 0,
   "movies": [
+    {
+      "title": "Avengers: Doomsday",
+      "genres": "Science Fiction, Action, Adventure",
+      "poster": "https://image.tmdb.org/t/p/w500/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+      "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "rating": 6.5,
+      "year": "2026",
+      "release_date": "2026-12-16",
+      "tmdb_id": 1003596
+    },
     {
       "title": "Ray Gunn",
       "genres": "Action, Adventure",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-10-08",
       "tmdb_id": 533533
-    },
-    {
-      "title": "Bone Lake",
-      "genres": "Horror, Mystery, Thriller",
-      "poster": "https://image.tmdb.org/t/p/w500/sGo5ti82LlydAZrvcsaj31iPuEI.jpg",
-      "overview": "A couple’s romantic vacation at a secluded lakeside estate is upended when they are forced to share the mansion with a mysterious and attractive couple. In this darkly hilarious and seductive horror story, a dream getaway spirals into a nightmarish maze of sex, lies, and manipulation, bringing terrifying secrets to light and triggering a bloody battle for survival.",
-      "rating": 5.9,
-      "year": "2025",
-      "release_date": "2025-10-02",
-      "tmdb_id": 1330421
     }
   ]
 }
