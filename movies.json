@@ -1,9 +1,19 @@
 {
-  "generated": "2027-01-02T08:32:26.322Z",
+  "generated": "2027-01-02T08:57:49.779Z",
   "total": 100,
   "found": 100,
   "missing": 0,
   "movies": [
+    {
+      "title": "A Child Called Stay",
+      "genres": "Drama",
+      "poster": "https://image.tmdb.org/t/p/w500/1NrZG8rE48eQCUFKrr1wZYYkPX2.jpg",
+      "overview": "After six years of trying to have a child, Ireoluwa and Durosimi face mounting pressure from their families. As disturbing dreams draw them into the past, a family secret threatens their marriage.",
+      "rating": 0,
+      "year": "2026",
+      "release_date": "2026-12-25",
+      "tmdb_id": 1891750
+    },
     {
       "title": "Avengers: Doomsday",
       "genres": "Science Fiction, Action, Adventure",
@@ -993,16 +1003,6 @@
       "year": "2025",
       "release_date": "2025-10-16",
       "tmdb_id": 1242501
-    },
-    {
-      "title": "Black Phone 2",
-      "genres": "Horror, Thriller",
-      "poster": "https://image.tmdb.org/t/p/w500/vBOpqxW0SDhACwEO2LZT29DuNG2.jpg",
-      "overview": "Four years after defeating The Grabber, Finney Blake is struggling with life after captivity. When his younger sister Gwen begins receiving calls in her dreams from the Black Phone and seeing disturbing visions of three boys being stalked at a winter camp, the siblings become determined to solve the mystery and confront a killer who has grown more powerful in death and more significant to them than either could imagine.",
-      "rating": 6.6,
-      "year": "2025",
-      "release_date": "2025-10-15",
-      "tmdb_id": 1197137
     }
   ]
 }
